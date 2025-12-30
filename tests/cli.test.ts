@@ -5,7 +5,7 @@ describe('Shell CLI Tests', () => {
     it('should display the version', async () => {
         const { stdout, exitCode } = await runCli(['--version']);
         expect(exitCode).toBe(0);
-        expect(stdout).toMatch(/\d+\.\d+\.\d+/);
+        expect(stdout).toContain("1.0.0");
     });
 
     it('should fail when a required argument is missing', async () => {
