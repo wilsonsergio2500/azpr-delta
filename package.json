@@ -1,0 +1,34 @@
+{
+  "name": "azpr-delta",
+  "version": "0.1.0",
+  "description": "Generate AI-friendly PR delta metadata from Azure DevOps pull requests",
+  "type": "module",
+  "bin": {
+    "azpr-delta": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "azure-devops",
+    "pull-request",
+    "diff",
+    "ai",
+    "cli"
+  ],
+  "author": "Sergio Wilson",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^14.0.2",
+    "diff": "^5.2.0",
+    "execa": "^9.6.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.3.3",
+    "vitest": "^3.2.4"
+  }
+}
