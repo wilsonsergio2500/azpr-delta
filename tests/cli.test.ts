@@ -9,8 +9,8 @@ describe('Shell CLI Tests', () => {
     });
 
     it('should fail when a required argument is missing', async () => {
-        const { stderr, exitCode } = await runCli(['some-command']); // missing args
+        const { stderr, exitCode } = await runCli([]); // missing args
         expect(exitCode).not.toBe(0);
-        expect(stderr).toContain('error: missing required argument');
+        expect(stderr).toContain("error: required option '--pr <id>' not specified");
     });
 });

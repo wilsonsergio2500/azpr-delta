@@ -9,6 +9,7 @@
   "scripts": {
     "build": "tsc",
     "dev": "tsx src/cli.ts",
+    "test": "vitest run",
     "prepublishOnly": "npm run build"
   },
   "keywords": [
@@ -23,9 +24,11 @@
   "dependencies": {
     "commander": "^14.0.2",
     "diff": "^5.2.0",
-    "execa": "^9.6.1"
+    "execa": "^9.6.1",
+    "ora": "^9.0.0"
   },
   "devDependencies": {
+    "@types/diff": "^7.0.2",
     "@types/node": "^22.0.0",
     "tsx": "^4.0.0",
     "typescript": "^5.3.3",
