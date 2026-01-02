@@ -17,12 +17,17 @@ program
     .version(pkg.version)
     .description("Generate AI-friendly PR delta JSON from Azure DevOps")
     .requiredOption("--pr <id>", "Pull request ID", Number)
-    .requiredOption("--out <file>", "Output JSON file")
+    .option("--out <file>", "Output JSON file")
     .option("--compareTo <iterationId>", "Compare to iteration", Number)
     .option("--includeFullContent", "Include full file contents");
 
 program.parse();
 const opts = program.opts();
+
+if (process.env.AZPR_DRY_RUN) {
+    console.log("Dry run: options validated successfully.");
+    process.exit(0);
+}
 
 async function main() {
     const spinner = ora("Fetching PR metadata...").start();
@@ -115,7 +120,8 @@ async function main() {
             files
         };
 
-        const outPath = path.resolve(process.cwd(), opts.out);
+        const outFileName = opts.out ?? `pr-${opts.pr}.json`;
+        const outPath = path.resolve(process.cwd(), outFileName);
         await fs.writeFile(outPath, JSON.stringify(output, null, 2), "utf8");
         spinner.succeed(`Created ${path.basename(outPath)}`);
     } catch (err: any) {

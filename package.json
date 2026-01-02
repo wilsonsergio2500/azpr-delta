@@ -1,6 +1,6 @@
 {
   "name": "azpr-delta",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Generate AI-friendly PR delta metadata from Azure DevOps pull requests",
   "type": "module",
   "bin": {

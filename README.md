@@ -9,10 +9,21 @@ Generate a **single AI-ready JSON file** describing all changes in an Azure DevO
 - Authenticated via `az devops login`
 
 ## Install (global)
+```shell
 npm install -g azpr-delta
+```
 
 ## Usage
+```shell
 azpr-delta --pr 6138 --out pr-6138.json
+```
+
+or if you want to use the default output file name (`pr-[pr_number].json`):
+
+```shell
+azpr-delta --pr 6138
+```
+
 
 ## Metadata Structure
 The generated JSON is designed to be easily parsed by Large Language Models. It contains:
